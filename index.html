@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Notes App</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            text-align: center;
+            margin: 0;
+        }
+
+        header {
+            background: #1e88e5;
+            color: white;
+            padding: 15px;
+            font-size: 20px;
+        }
+
+        textarea {
+            width: 90%;
+            height: 220px;
+            margin-top: 15px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px 15px;
+            border: none;
+            color: white;
+            border-radius: 5px;
+        }
+
+        .save {
+            background: green;
+        }
+
+        .share {
+            background: orange;
+        }
+
+        .ad-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: #ddd;
+            color: #333;
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    Smart Notes App 📝
+</header>
+
+<textarea id="note" placeholder="Write your notes here..."></textarea><br>
+
+<button class="save" onclick="saveNote()">Save Note</button>
+<button class="share" onclick="shareApp()">Share App</button>
+
+<div class="ad-box">
+    📢 Ad Space (AdMob Banner will appear here later)
+</div>
+
+<footer>
+    Powered by Smart Notes App
+</footer>
+
+<script>
+    function saveNote() {
+        let text = document.getElementById("note").value;
+        localStorage.setItem("myNote", text);
+        alert("Note saved!");
+    }
+
+    window.onload = function() {
+        document.getElementById("note").value =
+        localStorage.getItem("myNote") || "";
+    }
+
+    function shareApp() {
+        alert("Share this app to get more users = more earnings later 💰");
+    }
+</script>
+
+</body>
+</html>
